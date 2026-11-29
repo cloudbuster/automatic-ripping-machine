@@ -13,6 +13,9 @@ class TestSeriesLabels(unittest.TestCase):
         self.assertEqual(season_disc("FRIENDS_SEASON_2_DISC_3"), (2, 3))
         self.assertEqual(season_disc("show_s10_d1"), (10, 1))
         self.assertIsNone(season_disc("CRASH_DIRECTORS_CUT_D2"))
+        self.assertEqual(season_disc("Justified - Season 1 - Disc 1"), (1, 1))  # a Blu-ray's own title
+        self.assertIsNone(season_disc("STAR WARS 2 DISC 1"))
+        self.assertIsNone(season_disc("SISU_2"))
         self.assertIsNone(season_disc(None))
 
     def test_title_number(self):

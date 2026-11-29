@@ -19,8 +19,9 @@ from arm.models.track import Track
 
 
 def season_disc(label):
-    """(season, disc) from a disc label such as SHOW_S1D2 or SHOW_SEASON_2_DISC_3, or None"""
-    match = re.search(r"S(?:EASON)?_?(\d+)_?D(?:IS[CK])?_?(\d+)", (label or "").upper())
+    """(season, disc) from a disc label such as SHOW_S1D2 or SHOW_SEASON_2_DISC_3, or a Blu-ray's title such as
+    'Justified - Season 1 - Disc 1', or None"""
+    match = re.search(r"(?:SEASON[_ -]*|S_?)(\d+)[_ -]*D(?:IS[CK])?[_ -]*(\d+)", (label or "").upper())
     return (int(match[1]), int(match[2])) if match else None
 
 
