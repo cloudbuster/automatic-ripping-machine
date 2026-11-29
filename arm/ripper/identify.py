@@ -18,6 +18,7 @@ from arm.models import Job
 
 from arm.ripper import utils
 from arm.ripper.ProcessHandler import arm_subprocess
+from arm.ripper.series import season_disc
 from arm.ui import db
 
 # flake8: noqa: W605
@@ -181,6 +182,10 @@ def identify_bluray(job):
     bluray_title = bluray_title.replace(' - Blu-ray', '')
 
     bluray_title = utils.clean_for_filename(bluray_title)
+    if season_disc(job.label) or season_disc(bluray_title):
+        # the file's date is when the disc was made, not when the show began: Justified's 2015 discs found
+        # "Justified by Faith Alone (2015)" (28 Nov); without a year OMDb's first match is the show
+        bluray_year = ""
 
     job.title = job.title_auto = bluray_title
     job.year = job.year_auto = bluray_year
