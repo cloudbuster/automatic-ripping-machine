@@ -867,8 +867,10 @@ def job_dupe_check(job):
     :return: True/False, dict/None
     """
     logging.debug(f"Trying to find jobs with matching Label={job.label}")
-    if job.label is None:
-        logging.info("Disc title 'None' not searched in database")
+    if job.label in (None, "not identified"):
+        # every unlabelled disc gets the placeholder: Scrubs was given an earlier unlabelled disc's
+        # title, The Blues Brothers (1 Dec)
+        logging.info(f"Disc label {job.label!r} not searched in database")
         return False
     else:
         previous_rips = Job.query.filter_by(label=job.label, status=JobState.SUCCESS.value)
