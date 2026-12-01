@@ -17,6 +17,10 @@ class TestSeriesLabels(unittest.TestCase):
         self.assertIsNone(season_disc("STAR WARS 2 DISC 1"))
         self.assertIsNone(season_disc("SISU_2"))
         self.assertIsNone(season_disc(None))
+        self.assertEqual(season_disc("SCRUBS_D1_S1_PAL"), (1, 1))  # disc first
+        self.assertEqual(season_disc("SCRUBS_D3_S2"), (2, 3))
+        self.assertEqual(season_disc("SHOW DISC 2 SEASON 4"), (4, 2))
+        self.assertIsNone(season_disc("MOVIE_D2_SPECIAL"))
 
     def test_title_number(self):
         self.assertEqual(title_number("C1_t04.mkv"), 4)
