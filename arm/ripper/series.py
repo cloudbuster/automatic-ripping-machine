@@ -21,8 +21,13 @@ from arm.models.track import Track
 def season_disc(label):
     """(season, disc) from a disc label such as SHOW_S1D2 or SHOW_SEASON_2_DISC_3, or a Blu-ray's title such as
     'Justified - Season 1 - Disc 1', or None"""
-    match = re.search(r"(?:SEASON[_ -]*|S_?)(\d+)[_ -]*D(?:IS[CK])?[_ -]*(\d+)", (label or "").upper())
-    return (int(match[1]), int(match[2])) if match else None
+    label = (label or "").upper()
+    if match := re.search(r"(?:SEASON[_ -]*|S_?)(\d+)[_ -]*D(?:IS[CK])?[_ -]*(\d+)", label):
+        return int(match[1]), int(match[2])
+    # disc first: SCRUBS_D1_S1_PAL (1 Dec)
+    if match := re.search(r"(?:^|[_ -])D(?:IS[CK])?[_ -]*(\d+)[_ -]*S(?:EASON)?[_ -]*(\d+)(?:$|[_ -])", label):
+        return int(match[2]), int(match[1])
+    return None
 
 
 def title_number(filename):
