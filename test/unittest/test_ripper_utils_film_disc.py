@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, '/opt/arm')
 
-from arm.ripper.utils import film_disc, has_film, length_mismatch, older_waiting  # noqa: E402
+from arm.ripper.utils import film_disc, has_film, job_dupe_check, length_mismatch, older_waiting  # noqa: E402
 from arm.ripper.arm_ripper import move_bonus_disc  # noqa: E402
 
 
@@ -18,6 +18,11 @@ class TestFilmDisc(unittest.TestCase):
         self.assertEqual(film_disc("The_Fighter"), 1)
         self.assertEqual(film_disc("SISU_2"), 1)
         self.assertEqual(film_disc(None), 1)
+
+    def test_no_dupe_for_placeholder_label(self):
+        # returns before the database query
+        self.assertFalse(job_dupe_check(SimpleNamespace(label="not identified")))
+        self.assertFalse(job_dupe_check(SimpleNamespace(label=None)))
 
     def test_has_film(self):
         with tempfile.TemporaryDirectory() as folder:
